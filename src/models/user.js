@@ -1,5 +1,6 @@
 const mongoose = require("mongoose")
 const { Schema } = require("mongoose")
+const bcrypt = require("bcrypt")
 const userScheme = new Schema({
     firstName: {
         type : String,
@@ -47,6 +48,19 @@ if(!value>=18){
 },{
     timestamps: true
 })
+
+userScheme.methods.getJWT = async function(){
+    const user = this 
+    const token = await jwt.sign({userId: user._id}, "DevTinder$799", {expiresIn: "1h"})
+    return token
+}
+
+userScheme.methods.validatePassword = async function(passwordInputbyuser){
+    const user = this
+    const passwordHash = user.password
+    const isPasswordValid = await bcrypt.compare(passwordInputbyuser, passwordHash)
+    return isPasswordValid
+}
 
 const User = mongoose.model("User", userScheme)
 module.exports = User

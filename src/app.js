@@ -47,11 +47,10 @@ const user = await User.findOne({email})
 if(!user){
     throw new Error("Invalid email or password")
 }   
-const isPasswordValid = await bcrypt.compare(password, user.password)
+const isPasswordValid = await user.validatePassword(password)
 if(isPasswordValid){
     // Create a JWT
-const token = await jwt.sign({userId: user._id}, "DevTinder$799", {expiresIn: "10s"})
-
+const token = await user.getJWT()
     // Add the token to cookie and send the response back to the user.
     res.cookie("token", token, {maxAge: 30 * 1000})
     res.send("login Successfull")
