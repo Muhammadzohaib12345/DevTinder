@@ -1,5 +1,6 @@
 const mongoose = require("mongoose")
 const { Schema } = require("mongoose")
+const jwt = require("jsonwebtoken")
 const bcrypt = require("bcrypt")
 const userScheme = new Schema({
     firstName: {
@@ -59,7 +60,7 @@ userScheme.methods.validatePassword = async function(passwordInputbyuser){
     const user = this
     const passwordHash = user.password
     const isPasswordValid = await bcrypt.compare(passwordInputbyuser, passwordHash)
-    return isPasswordValid
+return isPasswordValid
 }
 
 const User = mongoose.model("User", userScheme)

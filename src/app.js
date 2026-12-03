@@ -43,15 +43,18 @@ if(!email || !password){
     return res.status(400).send("Email and password are required")
 }
 const user = await User.findOne({email})
-// console.log(user)
 if(!user){
     throw new Error("Invalid email or password")
-}   
+}  
+
+// Validating the password
 const isPasswordValid = await user.validatePassword(password)
+
 if(isPasswordValid){
     // Create a JWT
 const token = await user.getJWT()
-    // Add the token to cookie and send the response back to the user.
+    
+// Add the token to cookie and send the response back to the user.
     res.cookie("token", token, {maxAge: 30 * 1000})
     res.send("login Successfull")
 }else{
