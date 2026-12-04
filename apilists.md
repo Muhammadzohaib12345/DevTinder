@@ -4,12 +4,13 @@
 - POST /signup -Done
 - POST /login - Done
 - POST /logout - Done
+- POST /forgotPassword - Done
+- POST /resetPassword - Done
 
 ## profileRouter
 - GET /profile/view - Done
 - PATCH /profile/edit - Done
-- POST /profile/forgotpassword - Done
-- POST /profile/resetPassword: TOKEN - Done
+- PATCH /profile/changePassword - Done
 
 ## connectionRequestRouter
 - POST /request/send/interested: userId
