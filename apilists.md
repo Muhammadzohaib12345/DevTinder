@@ -8,7 +8,8 @@
 ## profileRouter
 - GET /profile/view - Done
 - PATCH /profile/edit - Done
-- PATCH /profile/forgotpassword
+- POST /profile/forgotpassword - Done
+- POST /profile/resetPassword: TOKEN - Done
 
 ## connectionRequestRouter
 - POST /request/send/interested: userId
