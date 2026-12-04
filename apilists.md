@@ -1,12 +1,12 @@
 # DevTinder Apis
 
 ## authRouter
-- POST /signup
-- POST /login
-- POST /logout
+- POST /signup -Done
+- POST /login - Done
+- POST /logout - Done
 
 ## profileRouter
-- GET /profile/view
+- GET /profile/view - Done
 - PATCH /profile/edit
 - PATCH /profile/password
 

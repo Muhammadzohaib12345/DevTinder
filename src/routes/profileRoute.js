@@ -1,6 +1,7 @@
 const express = require('express')
 const profileRouter = express.Router()
 const {userAuth} = require("../middlewares/auth")
+const {validateEditProfileData} = require("../utils/validators")
 
 profileRouter.get("/profile", userAuth,  async(req, res)=>{
    try{ 
@@ -11,4 +12,21 @@ catch(err){
     }
 })
 
+profileRouter.patch("/profile/edit", userAuth, async(req, res)=>{
+    try {
+ if(!validateEditProfileData(req)){
+    throw new Error("Invalid Edit Request")
+ }
+ const loggedInUser = req.user
+ Object.keys(req.body).forEach((key)=>(loggedInUser[key]=req.body[key]))
+ await loggedInUser.save()
+ res.json({
+    message: `${loggedInUser.firstName}, your profile was successfully update`,
+    data: loggedInUser
+})
+    } 
+    catch(err){
+res.status(400).send("Error: " + err.message)
+    }
+})
 module.exports = profileRouter

@@ -3,6 +3,7 @@ const authRouter = express.Router()
 const {signupDataValidation} = require("../utils/validators")
 const bcrypt = require("bcrypt")
 const User = require("../models/user")
+const { userAuth } = require('../middlewares/auth')
 
 
 authRouter.post("/signup", async(req, res)=>{
@@ -45,7 +46,7 @@ if(isPasswordValid){
 const token = await user.getJWT()
     
 // Add the token to cookie and send the response back to the user.
-    res.cookie("token", token, {maxAge: 30 * 1000})
+    res.cookie("token", token, {maxAge: 5 * 60 * 1000})
     res.send("login Successfull")
 }else{
     throw new Error("Invalid email or password")
@@ -54,4 +55,11 @@ const token = await user.getJWT()
     res.status(400).send("Error:" + err.message)
     }})
 
+authRouter.post("/logout", userAuth, async(req, res)=>{
+    const loggedInUser = req.user
+    res.cookie("token", null,{
+expires: new Date(Date.now())
+    })
+    res.send(`${loggedInUser.firstName}, is logout`)
+})
 module.exports = authRouter

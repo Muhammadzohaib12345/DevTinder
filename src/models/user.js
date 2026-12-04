@@ -2,6 +2,7 @@ const mongoose = require("mongoose")
 const { Schema } = require("mongoose")
 const jwt = require("jsonwebtoken")
 const bcrypt = require("bcrypt")
+const validator = require("validator")
 const userScheme = new Schema({
     firstName: {
         type : String,
@@ -17,6 +18,15 @@ const userScheme = new Schema({
     password: {
         type: String,
         required: true
+    },
+    photoUrl: {
+      type: String,
+      default: "https://geographyandyou.com/images/user-profile.png",
+      validate(value) {
+        if (!validator.isURL(value)) {
+          throw new Error("Invalid Photo URL: " + value);
+        }
+      },
     },
     age: {
         type: Number,
@@ -45,6 +55,11 @@ if(!value>=18){
     skills: {
         type: [String,],
         trim: true
+    }, 
+    about: {
+        type: String,
+        default: "This is a default about of the user!",
+        maxLength: 100
     }
 },{
     timestamps: true

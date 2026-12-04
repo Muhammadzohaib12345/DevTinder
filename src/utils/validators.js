@@ -10,6 +10,22 @@ const signupDataValidation = (req) => {
         throw new Error("Password is not strong")
     }}
 
+const validateEditProfileData = (req) =>{
+        const allowedEditFields = [
+            "firstName",
+            "lastName",
+            "about",
+            "email",
+            "skills",
+            "gender",
+            "age",
+            "photoUrl"
+        ]
+        const isEditAllowed = Object.keys(req.body).every((field) => allowedEditFields.includes(field))
+        return isEditAllowed
+    } 
+   
     module.exports = {
-        signupDataValidation
+        signupDataValidation,
+        validateEditProfileData
     }
