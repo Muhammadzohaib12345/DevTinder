@@ -7,8 +7,8 @@
 
 ## profileRouter
 - GET /profile/view - Done
-- PATCH /profile/edit
-- PATCH /profile/password
+- PATCH /profile/edit - Done
+- PATCH /profile/forgotpassword
 
 ## connectionRequestRouter
 - POST /request/send/interested: userId

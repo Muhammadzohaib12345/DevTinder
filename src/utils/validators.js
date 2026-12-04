@@ -19,7 +19,8 @@ const validateEditProfileData = (req) =>{
             "skills",
             "gender",
             "age",
-            "photoUrl"
+            "photoUrl",
+            "password"
         ]
         const isEditAllowed = Object.keys(req.body).every((field) => allowedEditFields.includes(field))
         return isEditAllowed
