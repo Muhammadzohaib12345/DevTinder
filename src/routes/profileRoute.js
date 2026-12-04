@@ -37,8 +37,6 @@ profileRouter.patch("/profile/changePassword", userAuth, async (req, res) => {
         const { oldPassword, newPassword } = req.body
         const loggedInUser = req.user
         if (
-            typeof oldPassword !== "string" ||
-            typeof newPassword !== "string" ||
             !oldPassword ||
             !newPassword
         ) {
