@@ -3,7 +3,7 @@ const { Schema } = require("mongoose")
 const jwt = require("jsonwebtoken")
 const bcrypt = require("bcrypt")
 const validator = require("validator")
-const userScheme = new Schema({
+const userScheme = new mongoose.Schema({
     firstName: {
         type : String,
         required: true, 
@@ -24,9 +24,9 @@ const userScheme = new Schema({
       default: "https://geographyandyou.com/images/user-profile.png",
       validate(value) {
         if (!validator.isURL(value)) {
-          throw new Error("Invalid Photo URL: " + value);
+          throw new Error("Invalid Photo URL: " + value)
         }
-      },
+      }
     },
     age: {
         type: Number,
@@ -46,6 +46,10 @@ if(!value>=18){
     },
     gender:{
         type: String, 
+        enum:{
+                values:["male", "female", "other"],
+                message: "${VALUE} is not accepted type of gender"
+            },
         validate(value){
             if(!["male", "female", "other"].includes(value)){
                 throw new Error("Gender is not valid")

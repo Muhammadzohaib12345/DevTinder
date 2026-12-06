@@ -20,9 +20,9 @@ profileRouter.patch("/profile/edit", userAuth, async(req, res)=>{
     throw new Error("Invalid Edit Request")
  }
  const loggedInUser = req.user
- Object.keys(req.body).forEach((key)=>(loggedInUser[key]=req.body[key]))
- await loggedInUser.save()
- res.json({
+    Object.keys(req.body).forEach((key)=>(loggedInUser[key]=req.body[key]))
+    await loggedInUser.save()
+    res.json({
     message: `${loggedInUser.firstName}, your profile was successfully update`,
     data: loggedInUser
 })
@@ -37,8 +37,7 @@ profileRouter.patch("/profile/changePassword", userAuth, async (req, res) => {
         const { oldPassword, newPassword } = req.body
         const loggedInUser = req.user
         if (
-            !oldPassword ||
-            !newPassword
+            !oldPassword || !newPassword
         ) {
             return res.status(400).json({
                 message: "Old password and new password are required"
@@ -62,18 +61,18 @@ profileRouter.patch("/profile/changePassword", userAuth, async (req, res) => {
                 message: "New password must be strong."
             })
         }
-        const passwordHash = await bcrypt.hash(newPassword, 10);
+        const passwordHash = await bcrypt.hash(newPassword, 10)
         loggedInUser.password = passwordHash;
 
-        loggedInUser.resetPasswordToken = undefined;
-        loggedInUser.resetPasswordExpires = undefined;
+        loggedInUser.resetPasswordToken = undefined
+        loggedInUser.resetPasswordExpires = undefined
 
         await loggedInUser.save();
         return res.status(200).json({
             message: "Password changed successfully"
         })
     } catch (err) {
-        console.error("Change password error:", err);
+        console.error("Change password error:", err)
         return res.status(500).json({
             message: "Something went wrong"
         })

@@ -13,6 +13,12 @@ authRouter.post("/signup", async(req, res)=>{
 try{
 signupDataValidation(req)
 const {firstName, lastName, email, password} = req.body
+const existingUser = await User.findOne({ email })
+if(existingUser){
+    return res.status(400).json({
+        message: "a user with same mail exist already"
+    })
+}
 const passwordHash =  await bcrypt.hash(password, 10)
 const user = new User({
     firstName,
@@ -46,7 +52,7 @@ if(isPasswordValid){
 const token = await user.getJWT()
     
 // Add the token to cookie and send the response back to the user.
-    res.cookie("token", token, {maxAge: 5 * 60 * 1000})
+    res.cookie("token", token, {maxAge: 20 * 60 * 1000})
     res.send("login Successfull")
 }else{
     throw new Error("Invalid email or password")
