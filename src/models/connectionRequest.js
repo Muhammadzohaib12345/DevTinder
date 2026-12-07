@@ -4,6 +4,7 @@ const {Schema} = require('mongoose')
 const connectionRequestSchema = new mongoose.Schema({
 fromUserId: {
     type: mongoose.Schema.Types.ObjectId,
+    ref: "User", // Reference to User collection
     required: true
 },
 toUserId: {

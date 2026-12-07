@@ -11,10 +11,12 @@ app.use(cookieParser())
 const authRouter = require('../src/routes/authRoute')
 const profileRouter = require('../src/routes/profileRoute')
 const requestRouter = require('../src/routes/requestRoute')
+const userRouter = require('./routes/userRoute')
 
 app.use("/", authRouter)
 app.use("/", profileRouter)
 app.use("/", requestRouter)
+app.use("/", userRouter)
 
 
 connectDb() 

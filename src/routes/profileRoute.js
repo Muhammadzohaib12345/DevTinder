@@ -5,10 +5,18 @@ const {validateEditProfileData} = require("../utils/validators")
 const bcrypt = require("bcrypt")
 const validator = require("validator")
 
+const getProfileData = (user) => {
+    const profile = user.toObject()
+    delete profile.password
+    profile.gender = profile.gender || null
+    profile.skills = profile.skills || []
+    return profile
+}
+
 profileRouter.get("/profile", userAuth,  async(req, res)=>{
    try{ 
-    const user = req.user
-res.send(user)}
+    res.json(getProfileData(req.user))
+}
 catch(err){
     res.status(400).send("Error:" + err.message)
     }
@@ -24,7 +32,7 @@ profileRouter.patch("/profile/edit", userAuth, async(req, res)=>{
     await loggedInUser.save()
     res.json({
     message: `${loggedInUser.firstName}, your profile was successfully update`,
-    data: loggedInUser
+    data: getProfileData(loggedInUser)
 })
     } 
     catch(err){

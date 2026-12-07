@@ -21,7 +21,7 @@
 
 ## userRouter
 - GET /user/connections
-- GET /user/request/received
+- GET /user/requests/received
 - GET /user/feed - Gets you the profiles of the other users 
 
 StatusOfRequest: ignore, interested, accepeted, rejected
