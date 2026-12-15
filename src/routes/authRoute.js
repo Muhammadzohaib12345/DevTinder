@@ -26,7 +26,7 @@ const user = new User({
     password: passwordHash,
     gender,
     skills
-})
+    })
     await user.save()
     res.send("user saved successfully")
 }catch(err){
