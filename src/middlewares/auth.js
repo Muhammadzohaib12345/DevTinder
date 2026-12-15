@@ -7,7 +7,7 @@ const userAuth = async (req, res, next) =>{
         if(!token){
             throw new Error("Invalid token!!!!!")
         }
-        const decodedObj = await jwt.verify(token, "DevTinder$799")
+        const decodedObj = await jwt.verify(token, process.env.JWT_TOKEN)
         const id = decodedObj.userId
         const user = await User.findById(id)
         if(!user){
