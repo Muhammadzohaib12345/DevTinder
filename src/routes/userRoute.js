@@ -33,7 +33,6 @@ try{
         }]
     }).populate("fromUserId", userData).populate("toUserId", userData)
 
-    console.log(connectionRequests)
     const data = connectionRequests.map((row)=>{
         if(row.fromUserId._id.toString() === loggedInUser._id.toString()){
         return  row.toUserId
@@ -50,18 +49,12 @@ try{
 
 userRouter.get("/user/feed", userAuth, async(req, res)=>{
     try{
-// User should see all the user cards expect
-// 0. his own card
-// 1. his connections
-// 2. ignored people
-// 3. already sent the connection request
-// Example: 
-// there is six user on our paltform and new user signup
-//          Wahab is new signup so wahab see so wahab sees
-//  Wahab = [six users]
 const loggedInUser = req.user
 
-// find all the connection requests of loggedinuser
+const page = parseInt(req.query.page)
+const limit = parseInt  (req.query.limit)
+const skip = (page - 1) * limit
+
 const connectionRequests = await ConnectionRequest.find({
     $or: [
         {fromUserId: loggedInUser._id},
@@ -76,15 +69,13 @@ connectionRequests.forEach(req =>{
     hideUsers.add(req.toUserId.toString())
 })
 
-console.log(hideUsers)
-
 const user = await User.find({
     $and: 
     [
         {_id: {$nin: Array.from(hideUsers)}},
         {_id: {$ne: loggedInUser}}
     ]
-}).select(userData)
+}).select(userData).skip(skip).limit(limit)
 
 res.status(200).json({
     data: user
