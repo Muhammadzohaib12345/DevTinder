@@ -53,7 +53,7 @@ if(isPasswordValid){
 const token = await user.getJWT()
     
 // Add the token to cookie and send the response back to the user.
-    res.cookie("token", token, {maxAge: 20 * 60 * 1000})
+    res.cookie("token", token, {maxAge: 60 * 60 * 1000})
     res.send("login Successfull")
 }else{
     throw new Error("Invalid email or password")
